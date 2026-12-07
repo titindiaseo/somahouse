@@ -64,7 +64,6 @@ export default function ProfileGrid({ items }: { items: Profile[] }) {
                     fill
                     sizes="(max-width: 700px) 100vw, 33vw"
                   />
-                  <small>IMAGE</small>
                 </div>
                 <div className="profile-card-body">
                   <div className="profile-card-top"><h3>{profile.name}</h3><span>{profile.age} yrs</span></div>

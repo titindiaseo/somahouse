@@ -64,7 +64,6 @@ export default async function ProfilePage({
                 priority
                 sizes="(max-width: 700px) 100vw, 60vw"
               />
-              <small>SAMPLE IMAGE · NOT A VERIFIED PORTRAIT</small>
             </div>
             <div className="detail-intro">
               <div className="eyebrow">PROFILE OVERVIEW</div>

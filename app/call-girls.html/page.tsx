@@ -13,10 +13,10 @@ export default function Page() {
     <>
       <section className="page-hero">
         <div className="wrap">
-          <div className="eyebrow">DIRECTORY / PROFILES</div>
+          <div className="eyebrow">PROFILES</div>
           <h1 className="page-title">Explore all profiles</h1>
           <p className="muted">
-            Browse the sample profile directory and filter by name,
+            Browse the sample profile and filter by name,
             location or language.
           </p>
         </div>
