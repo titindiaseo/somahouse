@@ -1,32 +1,5 @@
 import Link from "next/link";
-import { locations } from "@/lib/data";
-
+import { categories } from "@/lib/data";
 export default function SiteLocations() {
-  return (
-    <section className="site-locations-section" aria-labelledby="site-locations-title">
-      <div className="wrap">
-        <div className="site-locations-heading">
-          <div>
-            <div className="eyebrow">BENGALURU CITY GUIDE</div>
-            <h2 id="site-locations-title">Explore all locations</h2>
-            <p>Browse the directory by location.</p>
-          </div>
-          <Link href="/location.html" className="site-locations-link">
-            VIEW LOCATIONS INDEX <span aria-hidden="true">↗</span>
-          </Link>
-        </div>
-        <ul className="site-locations-grid">
-          {locations.map((location, index) => (
-            <li key={location.slug}>
-              <Link href={`/location/${location.slug}.html`}>
-                <span>{String(index + 1).padStart(2, "0")}</span>
-                <b>{location.title}</b>
-                <i aria-hidden="true">↗</i>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
+  return <section className="site-locations-section" aria-labelledby="community-rooms-title"><div className="wrap"><div className="site-locations-heading"><div><div className="eyebrow">FIND YOUR PEOPLE</div><h2 id="community-rooms-title">Rooms for every mood</h2><p>Pick a room to discover creators and conversation.</p></div><Link href="/Category.html" className="site-locations-link">ALL ROOMS <span aria-hidden="true">↗</span></Link></div><ul className="site-locations-grid">{categories.map((room, index) => <li key={room.slug}><Link href={`/Category/${room.slug}.html`}><span>{String(index + 1).padStart(2, "0")}</span><b>{room.title}</b><i aria-hidden="true">↗</i></Link></li>)}</ul></div></section>;
 }

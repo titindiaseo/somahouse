@@ -1,10 +1,7 @@
-import Image from "next/image";import Link from "next/link";import {locations} from "@/lib/data";
+import Image from "next/image";
+import Link from "next/link";
+import { locations } from "@/lib/data";
 import type { Metadata } from "next";
 import { createPageMetadata } from "@/lib/seo";
-export const metadata: Metadata = createPageMetadata({
-  title:"Bengaluru locations",
-  description:"Browse Bengaluru location guides for central, northern, eastern, southern and western areas.",
-  path:"/location.html",
-});
-export default function Page(){return <><section className="page-hero"><div className="wrap"><div className="eyebrow">BENGALURU / CITY GUIDE</div><h1 className="page-title">Explore by location</h1><p className="muted">A simple index of Bengaluru location pages.</p></div></section><section className="page-content wrap"><div className="location-cards">{locations.map((l,i)=><Link className="location-card" key={l.slug} href={`/location/${l.slug}.html`}><div className="location-card-image"><Image src={l.image} alt={`${l.title}, Bengaluru`} fill sizes="(max-width: 700px) 100vw, (max-width: 1000px) 50vw, 33vw" /></div><div className="location-card-copy"><span>{String(i+1).padStart(2,'0')}</span><b>{l.title}</b><i>↗</i></div></Link>)}</div></section></>}
-
+export const metadata: Metadata = createPageMetadata({ title: "Creator community", description: "Explore CamSession creator previews by community and discover rooms near you.", path: "/location.html" });
+export default function Page() { return <><section className="page-hero"><div className="wrap"><div className="eyebrow">CAMSESSION COMMUNITY</div><h1 className="page-title">Find your community</h1><p className="muted">Discover creators and sample rooms across the CamSession community.</p></div></section><section className="page-content wrap"><div className="location-cards">{locations.map((location,index)=><Link className="location-card" key={location.slug} href={`/location/${location.slug}.html`}><div className="location-card-image"><Image src={location.image} alt={`${location.title} creator community`} fill sizes="(max-width: 700px) 100vw, (max-width: 1000px) 50vw, 33vw"/></div><div className="location-card-copy"><span>{String(index+1).padStart(2,"0")}</span><b>{location.title}</b><i aria-hidden="true">↗</i></div></Link>)}</div><p className="notice">Community and creator information shown here is a demonstration. Creator location is optional and should only be published with permission.</p></section></>; }

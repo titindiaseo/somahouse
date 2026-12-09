@@ -1,92 +1,36 @@
 "use client";
-
 import Image from "next/image";
 import Link from "next/link";
-import { useMemo, useState } from "react";
-import { ContactActions } from "@/components/ContactActions";
-import type { Profile } from "@/lib/data";
+import { useEffect, useMemo, useState } from "react";
+import type { Creator } from "@/lib/data";
 
-export default function ProfileGrid({ items }: { items: Profile[] }) {
+export default function ProfileGrid({ items }: { items: Creator[] }) {
   const [query, setQuery] = useState("");
-  const [area, setArea] = useState("All areas");
-  const [sort, setSort] = useState("Featured");
-  const areas = useMemo(
-    () => ["All areas", ...Array.from(new Set(items.map((profile) => profile.area))).sort()],
-    [items],
-  );
-  const shown = useMemo(
-    () => items
-      .filter((profile) =>
-        `${profile.name} ${profile.area} ${profile.City} ${profile.languages.join(" ")}`
-          .toLowerCase()
-          .includes(query.toLowerCase()),
-      )
-      .filter((profile) => area === "All areas" || profile.area === area)
-      .sort((a, b) => sort === "Name A–Z"
-        ? a.name.localeCompare(b.name)
-        : sort === "Age: low to high"
-          ? a.age - b.age
-          : 0),
-    [items, query, area, sort],
-  );
-
-  return (
-    <>
-      <div className="directory-tools">
-        <label className="search-field">
-          <span>⌕</span>
-          <input
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search profiles or locations"
-            aria-label="Search profiles"
-          />
-        </label>
-        <select value={area} onChange={(event) => setArea(event.target.value)} aria-label="Filter by area">
-          {areas.map((item) => <option key={item}>{item}</option>)}
-        </select>
-        <select value={sort} onChange={(event) => setSort(event.target.value)} aria-label="Sort profiles">
-          <option>Featured</option>
-          <option>Name A–Z</option>
-          <option>Age: low to high</option>
-        </select>
-      </div>
-      <div className="result-count">Showing {shown.length} of {items.length} profiles</div>
-      {shown.length ? (
-        <div className="profile-grid">
-          {shown.map((profile, index) => (
-            <article className="profile-card" key={profile.slug}>
-              <Link href={`/profile/${profile.slug}.html`} className="profile-card-main">
-                <div className={`profile-photo photo-${index % 6}`}>
-                  <Image
-                    src={profile.image}
-                    alt={`Illustrative sample image, not verified as ${profile.name}`}
-                    fill
-                    sizes="(max-width: 700px) 100vw, 33vw"
-                  />
-                </div>
-                <div className="profile-card-body">
-                  <div className="profile-card-top"><h3>{profile.name}</h3><span>{profile.age} yrs</span></div>
-                  <p>{profile.area} · {profile.City}</p>
-                  <div className="profile-tags">
-                    {profile.languages.slice(0, 2).map((language) => <span key={language}>{language}</span>)}
-                  </div>
-                  <span className="profile-link">View profile ↗</span>
-                </div>
-              </Link>
-              <ContactActions
-                phone={profile.Phone}
-                whatsapp={profile.WhatsApp}
-                name={profile.name}
-                demo={profile.ContactDemo}
-                showDemoNote={false}
-              />
-            </article>
-          ))}
-        </div>
-      ) : (
-        <div className="panel empty-state">No profiles match your search. Try another name or area.</div>
-      )}
-    </>
-  );
+  const [room, setRoom] = useState("All rooms");
+  const [liveSlugs, setLiveSlugs] = useState<Set<string>>(new Set());
+  useEffect(() => {
+    let active = true;
+    const refresh = async () => {
+      try {
+        const response = await fetch("/api/livekit/rooms", { cache: "no-store" });
+        if (!response.ok) return;
+        const payload = await response.json() as { rooms?: Array<{ slug: string }> };
+        if (active) setLiveSlugs(new Set(payload.rooms?.map((item) => item.slug) ?? []));
+      } catch { /* Keep discovery available if live status cannot be reached. */ }
+    };
+    void refresh();
+    const timer = window.setInterval(() => void refresh(), 20_000);
+    return () => { active = false; window.clearInterval(timer); };
+  }, []);
+  const rooms = useMemo(() => ["All rooms", ...Array.from(new Set(items.map((item) => item.room))).sort()], [items]);
+  const shown = useMemo(() => items.filter((item) => `${item.name} ${item.room} ${item.tags.join(" ")}`.toLowerCase().includes(query.toLowerCase()) && (room === "All rooms" || item.room === room)), [items, query, room]);
+  return <>
+    <div className="directory-tools"><label className="search-field"><span aria-hidden="true">⌕</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search creators, rooms or interests" aria-label="Search creators"/></label><select value={room} onChange={(event) => setRoom(event.target.value)} aria-label="Filter by room">{rooms.map((item) => <option key={item}>{item}</option>)}</select></div>
+    <div className="result-count">{shown.length} creators · {liveSlugs.size} live now</div>
+    {shown.length ? <div className="profile-grid">{shown.map((creator, index) => <article className="profile-card creator-card" key={creator.slug}>
+      <Link href={`/profile/${creator.slug}.html`} className="profile-card-main"><div className={`profile-photo photo-${index % 6}`}><Image src={creator.image} alt={`${creator.name}, CamSession creator`} fill sizes="(max-width: 700px) 100vw, 33vw"/><small>{liveSlugs.has(creator.slug) ? "LIVE ROOM" : "CREATOR ROOM"}</small><span className={`creator-status${liveSlugs.has(creator.slug) ? " creator-status-live" : ""}`}>● {liveSlugs.has(creator.slug) ? "LIVE NOW" : "OFFLINE"}</span></div>
+      <div className="profile-card-body"><div className="profile-card-top"><h3>{creator.name}</h3><span>{creator.room}</span></div><p>{creator.tags.slice(0, 3).join(" · ")}</p><span className="profile-link">{liveSlugs.has(creator.slug) ? "Watch live ↗" : "Visit room ↗"}</span></div></Link>
+    </article>)}</div> : <div className="panel empty-state">No creators match that search. Try another room or interest.</div>}
+    <p className="notice">Creator room availability updates automatically. A room shows as live while its broadcast is connected.</p>
+  </>;
 }

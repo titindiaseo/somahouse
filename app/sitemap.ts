@@ -6,7 +6,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     "/",
     "/about.html",
-    "/call-girls.html",
+    "/creators.html",
     "/Category.html",
     ...categories.map((x) => `/Category/${x.slug}.html`),
     "/blog.html",
@@ -30,8 +30,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority:
       path === "/"
         ? 1
-        : ["/Category.html", "/location.html", "/call-girls.html"].includes(path)
+        : ["/Category.html", "/location.html", "/creators.html"].includes(path)
           ? 0.8
           : 0.5,
   }));
 }
+

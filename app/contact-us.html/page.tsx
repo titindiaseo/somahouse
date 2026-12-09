@@ -1,12 +1,5 @@
-import {contactEmail} from "@/lib/data";
+import { contactEmail } from "@/lib/data";
 import type { Metadata } from "next";
 import { createPageMetadata } from "@/lib/seo";
-export const metadata: Metadata = createPageMetadata({
-  title: "Contact",
-  description: "Contact the website administrator about corrections, privacy concerns and site information.",
-  path: "/contact-us.html",
-});
-export default function Page(){return <>
- <section className="page-hero"><div className="wrap"><div className="eyebrow">Get in touch</div><h1 className="page-title">Contact the site team</h1><p className="muted">For website questions, content corrections, privacy concerns and administrative enquiries.</p></div></section>
- <section className="page-content wrap"><div className="two-col"><div><h2>How can we help?</h2><p className="muted">For website questions, content corrections, privacy concerns or removal requests, contact the site administrator.</p>{contactEmail?<p><a className="btn" href={`mailto:${contactEmail}?subject=Website%20enquiry`}>Email the site team ↗</a></p>:<div className="notice">The site operator has not configured a contact address yet. Set <code>NEXT_PUBLIC_CONTACT_EMAIL</code> in the Vercel project settings to enable this contact link.</div>}<div className="notice">Do not send identity documents, payment details, intimate images or other sensitive personal information by email.</div></div><aside className="panel"><h3>When reporting a page</h3><ul className="content-list"><li>Include the page URL.</li><li>Explain the correction or removal requested.</li><li>Share only the minimum information needed to investigate.</li><li>For image or profile removal requests, provide enough detail to identify the content without sending additional sensitive material.</li></ul></aside></div></section>
- </>}
+export const metadata: Metadata = createPageMetadata({ title: "Contact CamSession", description: "Contact the CamSession team with product questions, feedback or privacy concerns.", path: "/contact-us.html" });
+export default function Page() { return <><section className="page-hero"><div className="wrap"><div className="eyebrow">SAY HELLO</div><h1 className="page-title">Contact CamSession</h1><p className="muted">Questions, feedback or privacy concerns? We’d like to hear from you.</p></div></section><section className="page-content wrap"><div className="two-col"><div><h2>Talk to the team</h2><p className="muted">For website feedback, accessibility, privacy and content removal requests, email the CamSession team.</p>{contactEmail ? <p><a className="btn" href={`mailto:${contactEmail}?subject=CamSession%20enquiry`}>Email CamSession ↗</a></p> : <div className="notice">The team has not configured a contact email yet. Set <code>NEXT_PUBLIC_CONTACT_EMAIL</code> in Vercel project settings.</div>}</div><aside className="panel"><h3>Creator and safety requests</h3><p className="muted">Include the page link and a short description. Share only the minimum personal information needed to identify the concern.</p><p className="muted">Live moderation and reporting tools are not connected in this preview.</p></aside></div></section></>; }

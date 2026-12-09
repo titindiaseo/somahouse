@@ -15,7 +15,7 @@ export default function CategoryCard({
 }: CategoryCardProps) {
   return (
     <Link className="category-card" href={`/Category/${category.slug}.html`}>
-      <span className="category-card-image">
+      <span className="category-card-image category-card-image--waist">
         <Image
           src={category.image}
           alt={`Illustrative sample image for ${category.title}`}
@@ -28,7 +28,7 @@ export default function CategoryCard({
         <div className="category-card-copy">
           <h3 className="category-card-title">{category.title}</h3>
           <p className="category-card-description">
-            {description ?? `Explore the ${category.title.toLowerCase()} directory section.`}
+            {description ?? `Find creators and conversations in ${category.title.toLowerCase()}.`}
           </p>
         </div>
         <span className="category-arrow" aria-hidden="true">↗</span>
