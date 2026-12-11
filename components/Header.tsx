@@ -21,7 +21,7 @@ export default function Header() {
             </svg>
           </span>
           <span>
-            Soma House<small>SPA · BODY · MIND</small>
+            Soma House<small></small>
           </span>
         </Link>
         <button
