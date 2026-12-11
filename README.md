@@ -4,7 +4,7 @@ CamSession is a Next.js live creator room site. It includes creator and room dis
 
 ## Requirements
 
-- Node.js 20.9 or newer
+- Node.js 20.9 or newer 
 - npm
 - A LiveKit Cloud project for live video, audio, room status, and chat
 
