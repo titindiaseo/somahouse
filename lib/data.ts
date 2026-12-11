@@ -1,85 +1,91 @@
-export type Creator = {
+export type Category = {
   slug: string;
-  name: string;
-  area: string;
-  image: string;
-  room: string;
-  tags: string[];
-  status: "Preview";
+  title: string;
+  description: string;
+  duration: string;
+  bestFor: string;
 };
 
-export type Category = { slug: string; title: string; image: string; description: string };
-export type Location = { slug: string; title: string; image: string; summary: string };
+export const siteName = "Soma House Spa";
 
-export const siteName = "CamSession";
-
-const creatorSeeds = [
-  ["aadhya", "Aadhya", "Indiranagar", "Just Chatting", ["Chat", "Hindi", "Kannada"]],
-  ["aaradhya", "Aaradhya", "Whitefield", "Music Lounge", ["Music", "Telugu", "Hindi"]],
-  ["aarzoo", "Aarzoo", "BTM Layout", "Late Night Lounge", ["Chat", "Urdu", "Hindi"]],
-  ["aditi", "Aditi", "Jayanagar", "Just Chatting", ["Chat", "Malayalam", "Hindi"]],
-  ["aliya", "Aliya", "Koramangala", "Music Lounge", ["Music", "Konkani", "Hindi"]],
-  ["anjali", "Anjali", "HSR Layout", "Chill & Chat", ["Chat", "Hindi"]],
-  ["ankita", "Ankita", "JP Nagar", "Just Chatting", ["Chat", "Kannada", "Hindi"]],
-  ["bhoomika", "Bhoomika", "Malleshwaram", "Music Lounge", ["Music", "Kannada", "Tulu"]],
-  ["chetana", "Chetana", "Marathahalli", "Chill & Chat", ["Chat", "Kannada", "Hindi"]],
-  ["diana", "Diana", "Brigade Road", "Late Night Lounge", ["Chat", "Konkani", "Hindi"]],
-  ["diksha", "Diksha", "Electronic City", "Just Chatting", ["Chat", "Hindi"]],
-  ["divya", "Divya", "MG Road", "Music Lounge", ["Music", "Malayalam", "Hindi"]],
-  ["drishti", "Drishti", "Hebbal", "Chill & Chat", ["Chat", "Hindi"]],
-  ["geeta", "Geeta", "Banaswadi", "Creative Studio", ["Art", "Marathi", "Kannada"]],
-  ["harshita", "Harshita", "KR Puram", "Music Lounge", ["Music", "Hindi"]],
-  ["ishika", "Ishika", "Majestic", "Gaming", ["Gaming", "Gujarati", "Hindi"]],
-  ["jasmin", "Jasmin", "RR Nagar", "Late Night Lounge", ["Chat", "Konkani", "Hindi"]],
-  ["jenny", "Jenny", "Shivajinagar", "Just Chatting", ["Chat", "Malayalam", "Hindi"]],
-  ["karishma", "Karishma", "Vijayanagar", "Music Lounge", ["Music", "Bengali", "Hindi"]],
-  ["kavya", "Kavya", "Yeshwantpur", "Chill & Chat", ["Chat", "Kannada", "Hindi"]],
+export const spaPhotos = [
+  { src: "/image/spa-images/Relaxing Foot Massage _ Spa Treatment.jpg", alt: "A therapist giving a relaxing foot massage" },
+  { src: "/image/spa-images/Luxury Hot Stone Massage Spa Experience for Women in Abu Dhabi.jpg", alt: "A hot stone massage in a softly lit spa" },
+  { src: "/image/spa-images/Massage Abu Dhabi _ Melt Your Stress Away at Aphrodite Beauty & Spa.jpg", alt: "A relaxing massage treatment" },
+  { src: "/image/spa-images/Spa Facial Serenity Aesthetic.jpg", alt: "A soothing facial treatment" },
+  { src: "/image/spa-images/Rosewood Luxury Spa, Sakinaka, Andheri East – Your Escape to Comfort & Tranquility.jpg", alt: "A calm spa setting" },
+  { src: "/image/spa-images/Best Spas in Hyderabad _ Massage Spa Near Me _ Glory Wellness Spa.jpg", alt: "A peaceful wellness and spa scene" },
+  { src: "/image/spa-images/Social Post Clould Spa beauty - SHINCY DO.jpg", alt: "A spa and beauty treatment scene" },
+  { src: "/image/spa-images/Gift serenity this Mother’s Day with a glow and a….jpg", alt: "A thoughtful spa and self-care moment" },
+  { src: "/image/spa-images/EVERY BODY NEEDS A MASSAGE 💆_♀️🌿.jpg", alt: "A restorative massage treatment" },
+  { src: "/image/spa-images/Spa Near Me for Massage & Wellness.jpg", alt: "A relaxing spa massage" },
+  { src: "/image/spa-images/1096626578038195315.jpg", alt: "A spa and wellness moment" },
+  { src: "/image/spa-images/975381231871354088.jpg", alt: "A quiet spa treatment room" },
 ];
-
-export const profileImages = Array.from(
-  { length: 20 },
-  (_, index) => `/image/creators/profile-${String(index + 1).padStart(2, "0")}.jpg`,
-);
-
-export const profiles: Creator[] = creatorSeeds.map(([slug, name, area, room, tags], index) => ({
-  slug: String(slug),
-  name: String(name),
-  area: String(area),
-  room: String(room),
-  tags: tags as string[],
-  image: profileImages[index],
-  status: "Preview",
-}));
-
-const locationNames = [
-  ["banaswadi", "Banaswadi"], ["brigade-road", "Brigade Road"], ["btm", "BTM Layout"],
-  ["electronic-city", "Electronic City"], ["hebbal", "Hebbal"], ["hsr-layout", "HSR Layout"],
-  ["indiranagar", "Indiranagar"], ["jayanagar", "Jayanagar"], ["jp-nagar", "JP Nagar"],
-  ["koramanagala", "Koramangala"], ["kr-puram", "KR Puram"], ["majestic", "Majestic"],
-  ["malleshwaram", "Malleshwaram"], ["marathahalli", "Marathahalli"], ["mg-road", "MG Road"],
-  ["rr-nagar", "RR Nagar"], ["shivajinagar", "Shivajinagar"], ["vijayanagar", "Vijayanagar"],
-  ["whitefield", "Whitefield"], ["yeshwantpur", "Yeshwantpur"],
-];
-export const locations: Location[] = locationNames.map(([slug, title]) => ({
-  slug,
-  title,
-  image: `/image/locations/${slug}.jpg`,
-  summary: `Explore CamSession creator rooms associated with ${title}. Creator location is shared only when they choose to publish it.`,
-}));
 
 export const categories: Category[] = [
-  { slug: "just-chatting", title: "Just Chatting", image: "/image/categories/just-chatting.jpg", description: "Relaxed conversations and community hangouts." },
-  { slug: "music-lounge", title: "Music Lounge", image: "/image/categories/music-lounge.jpg", description: "Music discovery, listening sessions and artist chats." },
-  { slug: "chill-and-chat", title: "Chill & Chat", image: "/image/categories/chill-and-chat.jpg", description: "Easygoing rooms for friendly conversation." },
-  { slug: "gaming", title: "Gaming", image: "/image/categories/gaming.jpg", description: "Play sessions, game talk and shared challenges." },
-  { slug: "creative-studio", title: "Creative Studio", image: "/image/categories/creative-studio.jpg", description: "Art, making and creative work in progress." },
-  { slug: "late-night-lounge", title: "Late Night Lounge", image: "/image/categories/late-night-lounge.jpg", description: "Wind down with a late-night community chat." },
+  {
+    slug: "swedish-massage",
+    title: "Swedish Massage",
+    duration: "60 or 90 minutes",
+    bestFor: "A calming, full-body reset",
+    description: "Long, flowing massage strokes and gentle pressure ease you into a deeply relaxed state.",
+  },
+  {
+    slug: "deep-tissue-massage",
+    title: "Deep Tissue Massage",
+    duration: "60 minutes",
+    bestFor: "Focused work on tired muscles",
+    description: "A slower, firmer massage tailored to areas that feel tight after a long week or workout.",
+  },
+  {
+    slug: "aromatherapy-massage",
+    title: "Aromatherapy Massage",
+    duration: "60 minutes",
+    bestFor: "A sensory, unhurried escape",
+    description: "A gentle full-body massage paired with your choice of soothing aromatic oils.",
+  },
+  {
+    slug: "hot-stone-ritual",
+    title: "Hot Stone Ritual",
+    duration: "75 minutes",
+    bestFor: "Warmth and deep relaxation",
+    description: "Smooth, warmed stones complement flowing massage techniques for a cocooning treatment.",
+  },
+  {
+    slug: "radiance-facial",
+    title: "Radiance Facial",
+    duration: "60 minutes",
+    bestFor: "A fresh, cared-for complexion",
+    description: "A personalized facial with a gentle cleanse, exfoliation, mask and restorative massage.",
+  },
+  {
+    slug: "body-polish",
+    title: "Botanical Body Polish",
+    duration: "45 minutes",
+    bestFor: "Soft, refreshed skin",
+    description: "A gentle botanical exfoliation followed by a nourishing application of body moisturizer.",
+  },
+  {
+    slug: "head-shoulder-reset",
+    title: "Head & Shoulder Reset",
+    duration: "30 minutes",
+    bestFor: "A little breathing room in a busy day",
+    description: "A focused, relaxing treatment for the head, neck and shoulders, with pressure adjusted to you.",
+  },
+  {
+    slug: "couples-spa-escape",
+    title: "Couples Spa Escape",
+    duration: "90 minutes",
+    bestFor: "Time to unwind together",
+    description: "A shared spa visit with side-by-side treatments, a quiet welcome and time to slow down.",
+  },
 ];
 
 export const blogposts = [
-  { slug: "getting-started", title: "Getting started on CamSession" },
-  { slug: "community-guidelines", title: "A better live community" },
-  { slug: "creator-safety", title: "Creator safety and privacy" },
+  { slug: "slow-down-ritual", title: "Make room for a slower day" },
+  { slug: "choosing-a-massage", title: "Choosing a massage that feels right" },
+  { slug: "first-spa-visit", title: "Your first visit to the spa" },
 ];
 
 const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
@@ -87,5 +93,11 @@ const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERC
 export const siteUrl = (configuredSiteUrl && !configuredSiteUrl.includes("your-production-domain.example")
   ? configuredSiteUrl
   : vercelHost ? `https://${vercelHost}` : "http://localhost:3000").replace(/\/+$/, "");
-export const isProductionDeployment = process.env.VERCEL_ENV === "production";
+export const isProductionDeployment =
+  process.env.NODE_ENV === "production" &&
+  (!process.env.VERCEL_ENV || process.env.VERCEL_ENV === "production");
 export const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim();
+const configuredPhoneNumber = process.env.NEXT_PUBLIC_PHONE_NUMBER?.trim() ?? "";
+const configuredWhatsAppNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.trim() ?? "";
+export const phoneNumber = configuredPhoneNumber || configuredWhatsAppNumber;
+export const whatsAppNumber = (configuredWhatsAppNumber || configuredPhoneNumber).replace(/\D/g, "");

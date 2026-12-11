@@ -1,6 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
+import Image from "next/image";
 import type { Category } from "@/lib/data";
+import { spaPhotos } from "@/lib/data";
 
 type CategoryCardProps = {
   category: Category;
@@ -14,21 +15,18 @@ export default function CategoryCard({
   description,
 }: CategoryCardProps) {
   return (
-    <Link className="category-card" href={`/Category/${category.slug}.html`}>
-      <span className="category-card-image category-card-image--waist">
-        <Image
-          src={category.image}
-          alt={`Illustrative sample image for ${category.title}`}
-          fill
-          sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw"
-        />
+    <Link className="category-card" href={`/treatments/${category.slug}.html`}>
+      <span className="category-card-image">
+        <Image src={spaPhotos[index % spaPhotos.length].src} alt={spaPhotos[index % spaPhotos.length].alt} fill sizes="(max-width: 760px) 90vw, 25vw" />
+        <span className="category-stamp" aria-hidden="true">✳</span>
+        <span className="category-duration">{category.duration}</span>
       </span>
       <div className="category-card-content">
         <span className="category-number">{String(index + 1).padStart(2, "0")}</span>
         <div className="category-card-copy">
           <h3 className="category-card-title">{category.title}</h3>
           <p className="category-card-description">
-            {description ?? `Find creators and conversations in ${category.title.toLowerCase()}.`}
+            {description ?? `${category.bestFor}. ${category.duration}.`}
           </p>
         </div>
         <span className="category-arrow" aria-hidden="true">↗</span>

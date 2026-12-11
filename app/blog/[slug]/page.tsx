@@ -1,13 +1,65 @@
 import Link from "next/link";
-import { blogposts } from "@/lib/data";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { blogposts, siteName, siteUrl } from "@/lib/data";
 import { createPageMetadata } from "@/lib/seo";
-const articles: Record<string,{ intro:string; sections:{heading:string;body:string}[] }> = {
-  "getting-started": { intro: "A friendly starting point for finding your way around CamSession.", sections: [{ heading: "Choose a room", body: "Browse rooms by interest or mood. Each room page introduces sample creators and shows how the community might be organized." }, { heading: "Meet the creators", body: "Creator pages are previews with interests and room themes. Live streaming, accounts and chat are not connected in this preview." }, { heading: "Join with care", body: "Be welcoming, respect boundaries and get permission before capturing or sharing content." }] },
-  "community-guidelines": { intro: "A good community is something we make together, one interaction at a time.", sections: [{ heading: "Respect people", body: "Use considerate language, listen when someone sets a boundary and do not harass, threaten or discriminate against people." }, { heading: "Respect consent", body: "Never record, copy or redistribute creator content without explicit permission. Respect each room's rules." }, { heading: "Protect privacy", body: "Do not share personal contact details, addresses, credentials or private conversations without permission." }] },
-  "creator-safety": { intro: "A creator-first experience starts with control, privacy and useful safety tools.", sections: [{ heading: "Creator control", body: "Creators should be able to set room rules, manage their presence and decide what they share." }, { heading: "Privacy by default", body: "Avoid publishing sensitive personal details. A production platform should explain data handling and provide account and privacy controls." }, { heading: "A real moderation path", body: "Before launch, the operator needs reporting, blocking, moderation, age controls and a responsive safety process." }] },
+
+const articles: Record<string, { intro: string; sections: { heading: string; body: string }[] }> = {
+  "slow-down-ritual": {
+    intro: "Rest does not need to be earned. A small pause can be a useful way to notice what you need and give yourself a little breathing room.",
+    sections: [
+      { heading: "Start with one quiet minute", body: "Set your phone aside, soften your shoulders and take a few slow breaths. Keep it simple and let the pause be enough." },
+      { heading: "Choose a ritual you can return to", body: "A warm shower, a gentle stretch or a cup of tea can become a familiar cue to shift out of hurry. Pick what feels kind, not what feels like another task." },
+      { heading: "Let care be personal", body: "There is no one right way to unwind. Notice what helps you feel comfortable and make room for more of it when you can." },
+    ],
+  },
+  "choosing-a-massage": {
+    intro: "Massage styles can feel quite different. The best starting point is how you would like the treatment to feel, how much time you have and what your body is comfortable with.",
+    sections: [
+      { heading: "For a gentle reset", body: "A Swedish or aromatherapy massage uses flowing, generally lighter techniques and can be a relaxing first choice." },
+      { heading: "For focused muscle work", body: "Deep tissue massage uses slower, firmer pressure. Tell your therapist what feels comfortable; massage should not be painful." },
+      { heading: "Keep the conversation open", body: "Share your preferences and any health considerations before the session. You can ask for a change in pressure, a different focus or a pause at any time." },
+    ],
+  },
+  "first-spa-visit": {
+    intro: "Your first spa visit can be straightforward. A little preparation helps you arrive comfortably and spend less time wondering what to expect.",
+    sections: [
+      { heading: "Before you arrive", body: "Confirm the appointment time and location with the spa. Let the team know about allergies, sensitivities, injuries or other considerations that could affect your treatment." },
+      { heading: "At the spa", body: "Your therapist should explain the treatment, check your preferences and give you a chance to ask questions. You decide what feels comfortable." },
+      { heading: "After your treatment", body: "Take your time getting up and let the spa team know how you feel. Follow any aftercare guidance they give you, and ask if anything is unclear." },
+    ],
+  },
 };
-export function generateStaticParams(){return blogposts.map((post)=>({slug:`${post.slug}.html`}));}
-export async function generateMetadata({params}:{params:Promise<{slug:string}>}):Promise<Metadata>{const {slug}=await params;const post=blogposts.find((item)=>item.slug===slug.replace(/\.html$/, ""));if(!post)return {title:"Guide",robots:{index:false,follow:false}};return createPageMetadata({title:post.title,description:`Read ${post.title.toLowerCase()} on CamSession.`,path:`/blog/${post.slug}.html`});}
-export default async function GuidePage({params}:{params:Promise<{slug:string}>}){const {slug}=await params;const clean=slug.replace(/\.html$/, "");const post=blogposts.find((item)=>item.slug===clean);const article=articles[clean];if(!post||!article)notFound();return <><section className="page-hero"><div className="wrap"><div className="eyebrow">CAMSESSION GUIDE</div><h1 className="page-title">{post.title}</h1><p className="muted">Community notes from CamSession.</p></div></section><article className="page-content wrap article-content"><p className="article-lead">{article.intro}</p>{article.sections.map((section,index)=><section key={section.heading}><div className="eyebrow">{String(index+1).padStart(2,"0")} / CAMSESSION</div><h2>{section.heading}</h2><p className="muted">{section.body}</p></section>)}<div className="article-bottom"><Link className="btn alt" href="/blog.html">← All guides</Link></div></article></>;}
+
+export function generateStaticParams() {
+  return blogposts.map((post) => ({ slug: `${post.slug}.html` }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const post = blogposts.find((item) => item.slug === slug.replace(/\.html$/, ""));
+  if (!post) return { title: "Wellness journal", robots: { index: false, follow: false } };
+  return createPageMetadata({ title: post.title, description: `A Soma House note: ${post.title.toLowerCase()}.`, path: `/blog/${post.slug}.html` });
+}
+
+export default async function JournalEntry({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const cleanSlug = slug.replace(/\.html$/, "");
+  const post = blogposts.find((item) => item.slug === cleanSlug);
+  const article = articles[cleanSlug];
+  if (!post || !article) notFound();
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: article.intro,
+    mainEntityOfPage: `${siteUrl}/blog/${post.slug}.html`,
+    url: `${siteUrl}/blog/${post.slug}.html`,
+    publisher: { "@type": "Organization", name: siteName, url: siteUrl },
+  };
+  return <>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
+    <section className="page-hero"><div className="wrap"><div className="eyebrow"><Link href="/blog.html">THE JOURNAL</Link> / SOMA HOUSE</div><h1 className="page-title">{post.title}</h1><p className="muted">A gentle note from Soma House Spa.</p></div></section>
+    <article className="page-content wrap article-content"><p className="article-lead">{article.intro}</p>{article.sections.map((section, index) => <section key={section.heading}><div className="eyebrow">{String(index + 1).padStart(2, "0")} / A GENTLER PACE</div><h2>{section.heading}</h2><p className="muted">{section.body}</p></section>)}<div className="article-bottom"><Link className="btn alt" href="/blog.html">← All journal notes</Link></div></article>
+  </>;
+}

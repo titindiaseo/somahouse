@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f5f2e9"/><stop offset="1" stop-color="#dfe4d4"/></linearGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#71836e"/><stop offset="1" stop-color="#455c4c"/></linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="1000" cy="120" r="250" fill="#fffdf5" opacity=".48"/>
+  <circle cx="1000" cy="120" r="208" fill="none" stroke="#87967d" stroke-opacity=".36"/>
+  <circle cx="1000" cy="120" r="164" fill="none" stroke="#87967d" stroke-opacity=".24"/>
+  <path d="M888 457c45-67 67-142 82-239 24 84 55 145 105 205-67-22-126-9-187 34Z" fill="url(#leaf)" opacity=".82"/>
+  <path d="M950 436c-6-67 2-125 20-201m0 201 92-131" fill="none" stroke="#f3ead6" stroke-width="4"/>
+  <text x="92" y="181" fill="#8c704f" font-family="Arial,sans-serif" font-size="20" letter-spacing="6">SPA · BODY · MIND</text>
+  <text x="88" y="292" fill="#304334" font-family="Georgia,serif" font-size="76">Soma House</text>
+  <text x="92" y="366" fill="#304334" font-family="Georgia,serif" font-size="76">Spa</text>
+  <text x="94" y="443" fill="#647365" font-family="Arial,sans-serif" font-size="25" letter-spacing="1">A softer pace starts here.</text>
+  <path d="M96 493h84" stroke="#a77c51" stroke-width="3"/>
+</svg>

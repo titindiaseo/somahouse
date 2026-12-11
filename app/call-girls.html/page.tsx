@@ -1,2 +1,5 @@
 import { permanentRedirect } from "next/navigation";
-export default function LegacyCreatorDirectoryPage() { permanentRedirect("/creators.html"); }
+
+export default function LegacyDirectoryPage() {
+  permanentRedirect("/treatments.html");
+}

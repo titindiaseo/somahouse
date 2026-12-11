@@ -7,14 +7,16 @@ type PageMetadataOptions = {
   path: string;
   image?: string;
   noindex?: boolean;
+  keywords?: string[];
 };
 
 export function createPageMetadata({
   title,
   description,
   path,
-  image = "/image/banners/_3.jpg",
+  image = "/soma-house-og.svg",
   noindex = false,
+  keywords,
 }: PageMetadataOptions): Metadata {
   const canonical = new URL(path, `${siteUrl}/`).toString();
   const imageUrl = new URL(image, `${siteUrl}/`).toString();
@@ -22,6 +24,7 @@ export function createPageMetadata({
   return {
     title,
     description,
+    ...(keywords ? { keywords } : {}),
     alternates: { canonical },
     robots: {
       index: noindex ? false : isProductionDeployment,

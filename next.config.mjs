@@ -5,7 +5,7 @@ const nextConfig = {
     return [
       {
         source: "/blog/neighbourhood-guide.html",
-        destination: "/blog/location-guide.html",
+        destination: "/blog/first-spa-visit.html",
         permanent: true,
       },
     ];

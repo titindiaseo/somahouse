@@ -1,7 +1,14 @@
 import Link from "next/link";
-import { blogposts } from "@/lib/data";
 import type { Metadata } from "next";
+import { blogposts } from "@/lib/data";
 import { createPageMetadata } from "@/lib/seo";
-export const metadata: Metadata = createPageMetadata({ title: "CamSession guide", description: "Guides to getting started, community care and creator safety on CamSession.", path: "/blog.html" });
-const descriptions = ["A quick tour of rooms, creator previews and the CamSession community.", "Simple ways to make online rooms more welcoming for everyone.", "Practical privacy and safety principles for creators and viewers."];
-export default function Page() { return <><section className="page-hero"><div className="wrap"><div className="eyebrow">THE CAMSESSION GUIDE</div><h1 className="page-title">Community, connection and care.</h1><p className="muted">Helpful notes for exploring video communities and building a better online experience.</p></div></section><section className="page-content wrap"><div className="cards">{blogposts.map((post,index)=><Link className="tile" href={`/blog/${post.slug}.html`} key={post.slug}><div className="eyebrow">GUIDE · {String(index+1).padStart(2,"0")}</div><h3>{post.title}</h3><p>{descriptions[index]}</p><span className="arrow">READ GUIDE →</span></Link>)}</div></section></>; }
+
+export const metadata: Metadata = createPageMetadata({ title: "Wellness journal", description: "Simple ideas for slower days, thoughtful self-care and your first visit to Soma House Spa.", path: "/blog.html" });
+const descriptions = ["Small ways to build a gentler pause into a full day.", "A simple guide to massage styles, pressure and choosing what feels right.", "What to expect, what to share and how to arrive feeling prepared."];
+
+export default function Page() {
+  return <>
+    <section className="page-hero"><div className="wrap"><div className="eyebrow">THE SOMA HOUSE JOURNAL</div><h1 className="page-title">Notes for a softer day.</h1><p className="muted">Grounded thoughts on rest, small rituals and making time to care for yourself.</p></div></section>
+    <section className="page-content wrap"><div className="cards">{blogposts.map((post, index) => <Link className="tile spa-journal-card" href={`/blog/${post.slug}.html`} key={post.slug}><div className="spa-journal-art" aria-hidden="true"><span>0{index + 1}</span><i>✳</i></div><div className="eyebrow">A NOTE ON WELLBEING</div><h2>{post.title}</h2><p className="muted">{descriptions[index]}</p><span className="arrow">READ THE NOTE →</span></Link>)}</div></section>
+  </>;
+}
