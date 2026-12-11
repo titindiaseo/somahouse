@@ -217,11 +217,14 @@ img { display: block; max-width: 100%; }
 .spa-approach-art:after { display: none; }
 .spa-journal-card { overflow: hidden; padding: 0 0 22px; }
 .spa-journal-card>.eyebrow,.spa-journal-card h2,.spa-journal-card>p,.spa-journal-card>.arrow { margin-right: 20px; margin-left: 20px; }
-.spa-journal-art { height: 170px; margin-bottom: 20px; display: flex; align-items: center; justify-content: space-between; padding: 20px; color: #fff8e8; background: linear-gradient(145deg,#e0e5d7,#afbaa2 58%,#768975); }
+.spa-journal-art { position: relative; isolation: isolate; height: 210px; margin-bottom: 20px; overflow: hidden; display: flex; align-items: center; justify-content: space-between; padding: 20px; color: #fff8e8; background: linear-gradient(145deg,#e0e5d7,#afbaa2 58%,#768975); }
+.spa-journal-art:after { position: absolute; z-index: 1; inset: 0; content: ""; background: linear-gradient(90deg,#18251d70,#18251d08 75%),linear-gradient(0deg,#18251d3b,transparent 60%); }
+.spa-journal-art img { z-index: 0; object-fit: cover; transition: transform .7s cubic-bezier(.2,.7,.25,1); }
+.spa-journal-card:hover .spa-journal-art img { transform: scale(1.055); }
 .spa-journal-card:nth-child(3n+2) .spa-journal-art { background: linear-gradient(145deg,#e7e0d1,#c4b79e 58%,#8f8b74); }
 .spa-journal-card:nth-child(3n) .spa-journal-art { background: linear-gradient(145deg,#dfe6df,#b3c0b3 58%,#7b8c7d); }
-.spa-journal-art span { font: 500 46px "Playfair Display",serif; opacity: .8; }
-.spa-journal-art i { font-size: 51px; font-style: normal; }
+.spa-journal-art span { position: relative; z-index: 2; font: 500 46px "Playfair Display",serif; opacity: .9; text-shadow: 0 2px 12px #1521189c; }
+.spa-journal-art i { position: relative; z-index: 2; font-size: 51px; font-style: normal; text-shadow: 0 2px 12px #1521189c; }
 .spa-journal-card h2 { color: #35483b; font: 500 24px/1.3 "Playfair Display",serif; }
 .spa-journal-card>p { font-size: 14px; line-height: 1.7; }
 .spa-journal-card>.arrow { display: inline-block; margin-top: 12px; color: var(--clay); font-size: 12px; letter-spacing: 1px; }
@@ -468,6 +471,60 @@ img { display: block; max-width: 100%; }
 .spa-menu-faq summary { color: #405347; font: 500 19px "Playfair Display",serif; cursor: pointer; }
 .spa-menu-faq details p { color: var(--muted); font-size: 14px; line-height: 1.8; }
 .spa-menu-faq>.text-link { grid-column: 2; margin-top: 10px; }
+
+/* Quiet, spa-like movement to make page transitions and interactive content feel considered. */
+@keyframes spa-rise-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes spa-banner-drift {
+  from { transform: scale(1.025); }
+  to { transform: scale(1.09); }
+}
+@keyframes spa-contact-glow {
+  0%,100% { box-shadow: 0 8px 24px #1d2c2252,0 0 0 0 #ffffff00; }
+  50% { box-shadow: 0 8px 24px #1d2c2252,0 0 0 7px #ffffff18; }
+}
+
+.page-hero .wrap,.hero-copy,.section-head,.site-locations-heading,.site-faq-heading {
+  animation: spa-rise-in .7s cubic-bezier(.2,.7,.25,1) both;
+}
+.hero-art { animation: spa-rise-in .85s .12s cubic-bezier(.2,.7,.25,1) both; }
+.site-banner-photo img { animation: spa-banner-drift 16s ease-in-out alternate infinite; }
+.category-card,.spa-feeling-grid a,.spa-journal-card,.spa-gallery-grid figure,.spa-visit-details article,.spa-enquiry-grid article,.metro-city-grid li {
+  transition: transform .28s cubic-bezier(.2,.7,.25,1),box-shadow .28s,border-color .28s;
+  animation: spa-rise-in .65s cubic-bezier(.2,.7,.25,1) both;
+}
+.category-card:nth-child(4n+2),.spa-feeling-grid a:nth-child(2),.spa-journal-card:nth-child(2),.spa-gallery-grid figure:nth-child(2),.metro-city-grid li:nth-child(4n+2) { animation-delay: .07s; }
+.category-card:nth-child(4n+3),.spa-feeling-grid a:nth-child(3),.spa-journal-card:nth-child(3),.spa-gallery-grid figure:nth-child(3),.metro-city-grid li:nth-child(4n+3) { animation-delay: .14s; }
+.category-card:nth-child(4n),.metro-city-grid li:nth-child(4n) { animation-delay: .21s; }
+.category-card:hover,.spa-feeling-grid a:hover,.spa-journal-card:hover,.spa-gallery-grid figure:hover,.spa-visit-details article:hover,.spa-enquiry-grid article:hover,.metro-city-grid li:hover {
+  transform: translateY(-5px);
+  border-color: #b6bdaF;
+  box-shadow: 0 17px 38px #293b3118;
+}
+.spa-gallery-photo img,.spa-approach-art img,.spa-home-hero .spa-hero-photo img { transition: transform .8s cubic-bezier(.2,.7,.25,1),filter .5s; }
+.spa-gallery-grid figure:hover .spa-gallery-photo img,.spa-approach-art:hover img,.spa-home-hero .hero-art:hover .spa-hero-photo img { transform: scale(1.045); }
+.btn,.nav-cta,.text-link,.arrow,.spa-related-list a,.site-locations-link,.footer a,.site-faq-item summary,.floating-contact-button {
+  transition: transform .24s cubic-bezier(.2,.7,.25,1),color .24s,background-color .24s,border-color .24s,box-shadow .24s;
+}
+.btn:hover { transform: translateY(-3px); box-shadow: 0 10px 22px #293b312e; }
+.btn span,.spa-related-list i,.spa-journal-card>.arrow,.category-arrow { display: inline-block; transition: transform .24s ease; }
+.btn:hover span,.spa-related-list a:hover i,.spa-journal-card:hover>.arrow,.category-card:hover .category-arrow { transform: translateX(4px); }
+.nav-links a:not(.nav-cta) { position: relative; }
+.nav-links a:not(.nav-cta):after { position: absolute; right: 0; bottom: -5px; left: 0; height: 1px; content: ""; background: var(--clay); transform: scaleX(0); transform-origin: right; transition: transform .25s ease; }
+.nav-links a:not(.nav-cta):hover:after,.nav-links a:not(.nav-cta):focus-visible:after { transform: scaleX(1); transform-origin: left; }
+.site-faq-item { transition: border-color .24s,box-shadow .24s,transform .24s; }
+.site-faq-item:hover { transform: translateY(-2px); border-color: #c9c4b5; box-shadow: 0 8px 20px #293b310c; }
+.site-faq-item summary { transition: background-color .24s; }
+.site-faq-item[open] summary { background: #f4f2e9; }
+.site-faq-icon { transition: transform .28s ease; }
+.site-faq-item>p { animation: spa-rise-in .3s ease both; }
+.review-form input,.review-form select,.review-form textarea { transition: border-color .2s,box-shadow .2s,background-color .2s; }
+.review-form input:focus,.review-form select:focus,.review-form textarea:focus { border-color: #607565; background: #fff; box-shadow: 0 0 0 4px #60756518; outline: none; }
+.floating-contact-button { animation: spa-contact-glow 4s 1.5s ease-in-out infinite; }
+.floating-contact-button:hover { transform: translateY(-3px) scale(1.06); box-shadow: 0 12px 28px #1d2c2266; }
+
 @media(max-width:760px) {
   .spa-feeling-grid { grid-template-columns: 1fr; }
   .spa-feeling-grid a { min-height: 190px; }
@@ -486,6 +543,7 @@ img { display: block; max-width: 100%; }
 @media(prefers-reduced-motion:reduce) {
   html { scroll-behavior: auto; }
   *,*:before,*:after { scroll-behavior: auto!important; transition-duration: .01ms!important; animation-duration: .01ms!important; animation-iteration-count: 1!important; }
+  .site-banner-photo img { animation: none; }
   .spa-home-video-background { display: none; }
   .spa-home-hero { background-image: linear-gradient(#19241d73,#19241d73),url("/image/spa-images/Relaxing Foot Massage _ Spa Treatment.jpg"); background-position: center; background-size: cover; }
 }

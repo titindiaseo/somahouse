@@ -29,24 +29,6 @@ export default async function LocationPage({ params }: LocationPageProps) {
   const location = getMetroLocation(slug);
   if (!location) notFound();
 
-  const faqs = [
-    {
-      question: `Can I book a Soma House treatment in ${location.city}?`,
-      answer: `Please contact Soma House to confirm current appointment availability and the exact venue in ${location.city}. This page does not represent a confirmed branch address, so wait for details before travelling.`,
-    },
-    {
-      question: `Which treatment can I ask about in ${location.city}?`,
-      answer: "The menu includes Swedish massage, deep tissue massage, aromatherapy, hot stone, facials and body care. Ask about the current options and session lengths when you enquire.",
-    },
-    {
-      question: `How should I plan my visit in ${location.city}?`,
-      answer: "Confirm the address, appointment time, treatment duration and current rate directly with the spa. Arrive a few minutes early and share any comfort or access needs before the session.",
-    },
-    {
-      question: "Can I adjust the treatment once it begins?",
-      answer: "Yes. Share your pressure preference before the session and ask for a change, a pause or a different focus at any time.",
-    },
-  ];
   const pageSchema = {
     "@context": "https://schema.org",
     "@type": "WebPage",
@@ -55,19 +37,9 @@ export default async function LocationPage({ params }: LocationPageProps) {
     url: `${siteUrl}/location/${location.slug}`,
     about: { "@type": "City", name: location.city, containedInPlace: { "@type": "AdministrativeArea", name: location.state } },
   };
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((faq) => ({
-      "@type": "Question",
-      name: faq.question,
-      acceptedAnswer: { "@type": "Answer", text: faq.answer },
-    })),
-  };
 
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pageSchema) }} />
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
     <section className="page-hero">
       <div className="wrap">
         <div className="eyebrow">SOMA HOUSE · {location.state.toUpperCase()}</div>
@@ -110,12 +82,6 @@ export default async function LocationPage({ params }: LocationPageProps) {
           <li><b>Share what matters.</b><span>Mention pressure preferences, allergies, sensitivities or access needs before your appointment.</span></li>
           <li><b>Arrive with time to settle.</b><span>Plan to arrive a few minutes early and speak up if you need an adjustment during the session.</span></li>
         </ol>
-      </section>
-
-      <section className="metro-location-section metro-location-faq" aria-labelledby="location-faq-title">
-        <div className="eyebrow">LOCAL VISIT FAQs</div>
-        <h2 id="location-faq-title">Spa questions for {location.city}.</h2>
-        {faqs.map((faq) => <details key={faq.question}><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}
       </section>
 
       <div className="article-bottom"><Link className="text-link" href="/location.html">Browse all city pages →</Link><Link className="btn" href="/treatments.html">Explore treatments <span aria-hidden="true">↗</span></Link></div>

@@ -11,13 +11,6 @@ export const metadata: Metadata = createPageMetadata({
   keywords: ["spa locations India", "massage spa cities India", "Soma House Spa locations"],
 });
 
-const locationFaqs = [
-  { question: "Does every city page mean there is a local branch?", answer: "No. These pages help you explore treatment information by city. Contact Soma House to confirm current appointment availability and the exact venue before travelling." },
-  { question: "How do I check if an appointment is available in my city?", answer: "Send an enquiry with your city, preferred treatment and timing. The spa will confirm whether an appointment can be arranged and share the venue details." },
-  { question: "Can I request a particular massage or facial?", answer: "Yes. Browse the treatment menu and mention the style or session length you prefer. The spa can confirm current options when you enquire." },
-  { question: "Where can I read about treatments before contacting the spa?", answer: "Visit the treatment menu for session descriptions and lengths, and read the FAQs for guidance about comfort, pressure and preparing for a visit." },
-];
-
 export default function LocationDirectoryPage() {
   const directorySchema = {
     "@context": "https://schema.org",
@@ -35,19 +28,9 @@ export default function LocationDirectoryPage() {
       })),
     },
   };
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: locationFaqs.map((faq) => ({
-      "@type": "Question",
-      name: faq.question,
-      acceptedAnswer: { "@type": "Answer", text: faq.answer },
-    })),
-  };
 
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(directorySchema) }} />
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
     <section className="page-hero">
       <div className="wrap">
         <div className="eyebrow">CITY GUIDE</div>
@@ -64,11 +47,6 @@ export default function LocationDirectoryPage() {
       <ul className="metro-city-grid">
         {metroLocations.map((location) => <li key={location.slug}><Link href={`/location/${location.slug}`}><span>{location.state}</span><strong>{location.city}</strong><i aria-hidden="true">↗</i></Link></li>)}
       </ul>
-      <section className="metro-location-faq" aria-labelledby="location-directory-faq-title">
-        <div className="eyebrow">LOCATION FAQs</div>
-        <h2 id="location-directory-faq-title">Before you plan a visit.</h2>
-        {locationFaqs.map((faq) => <details key={faq.question}><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}
-      </section>
       <div className="article-bottom"><Link className="btn" href="/contact-us.html">Ask about an appointment <span aria-hidden="true">↗</span></Link></div>
     </section>
   </>;

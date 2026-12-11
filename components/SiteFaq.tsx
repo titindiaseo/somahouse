@@ -1,13 +1,34 @@
-const faqs = [
-  { question: "How do I choose a treatment?", answer: "Browse the treatment menu and choose the time and style that suit you. If you are unsure, get in touch and we can help you decide." },
-  { question: "Can I request a lighter or firmer massage?", answer: "Absolutely. Your therapist will check in before the treatment, and you can ask for a pressure change or a pause at any time." },
-  { question: "What should I tell you before my appointment?", answer: "Please share allergies, sensitivities, injuries, pregnancy, medical considerations and any areas you would like us to avoid before your treatment begins." },
-  { question: "What should I wear?", answer: "Wear whatever feels comfortable. For a massage, you will be covered with a towel or sheet, and only the area being treated will be uncovered." },
-  { question: "Can I book a couples treatment?", answer: "The Couples Spa Escape is listed as a shared treatment option. Please contact us to confirm availability and arrangements before booking." },
-  { question: "How early should I arrive?", answer: "Arrive a little before your appointment so you have time to settle in. If you are running late, contact the spa and we will let you know what is possible." },
-  { question: "Can I change or cancel my appointment?", answer: "Please contact the spa as early as you can to change or cancel. Ask us about the current cancellation policy when you make your booking." },
-  { question: "Are spa treatments medical care?", answer: "No. Spa treatments are for relaxation and general wellbeing. They are not a substitute for medical advice, diagnosis or treatment." },
-];
-export { faqs };
-function FaqItem({ item, index }: { item: (typeof faqs)[number]; index: number }) { return <details className="site-faq-item"><summary><span className="site-faq-number">{String(index + 1).padStart(2, "0")}</span><span className="site-faq-question">{item.question}</span><span className="site-faq-icon">+</span></summary><p>{item.answer}</p></details>; }
-export default function SiteFaq() { return <section className="site-faq-section" aria-labelledby="site-faq-title"><div className="wrap"><div className="site-faq-heading"><div><div className="eyebrow">PLAN A VISIT</div><h2 id="site-faq-title">A few things to know<span>.</span></h2><p>Answers to help you feel comfortable before you arrive.</p></div></div><div className="site-faq-columns"><div className="site-faq-column">{faqs.slice(0, 4).map((item, index) => <FaqItem key={item.question} item={item} index={index}/>)}</div><div className="site-faq-column">{faqs.slice(4).map((item, index) => <FaqItem key={item.question} item={item} index={index + 4}/>)}</div></div></div></section>; }
+"use client";
+
+import { usePathname } from "next/navigation";
+import { getPageFaqs } from "@/lib/page-faqs";
+
+function FaqItem({ item, index }: { item: { question: string; answer: string }; index: number }) {
+  return <details className="site-faq-item"><summary><span className="site-faq-number">{String(index + 1).padStart(2, "0")}</span><span className="site-faq-question">{item.question}</span><span className="site-faq-icon">+</span></summary><p>{item.answer}</p></details>;
+}
+
+export default function SiteFaq() {
+  const pathname = usePathname() || "/";
+  const faqs = getPageFaqs(pathname);
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: { "@type": "Answer", text: faq.answer },
+    })),
+  };
+
+  return <>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+    <section className="site-faq-section" aria-labelledby="site-faq-title">
+      <div className="wrap">
+        <div className="site-faq-heading"><div><div className="eyebrow">PAGE-SPECIFIC ANSWERS</div><h2 id="site-faq-title">Questions, answered<span>.</span></h2><p>Helpful details chosen for this page and your next step.</p></div></div>
+        <div className="site-faq-columns">
+          {[faqs.slice(0, 6), faqs.slice(6, 12)].map((column, columnIndex) => <div className="site-faq-column" key={columnIndex}>{column.map((item, index) => <FaqItem key={item.question} item={item} index={columnIndex * 6 + index} />)}</div>)}
+        </div>
+      </div>
+    </section>
+  </>;
+}

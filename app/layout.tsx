@@ -4,7 +4,7 @@ import Header from "@/components/Header";
 import SiteBanner from "@/components/SiteBanner";
 import Footer from "@/components/Footer";
 import FloatingContactActions from "@/components/FloatingContactActions";
-import SiteFaq, { faqs } from "@/components/SiteFaq";
+import SiteFaq from "@/components/SiteFaq";
 import { isProductionDeployment, siteName, siteUrl } from "@/lib/data";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -47,15 +47,6 @@ const websiteSchema = {
   inLanguage: "en",
   publisher: { "@id": `${siteUrl}/#organization` },
 };
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: faqs.map((faq) => ({
-    "@type": "Question",
-    name: faq.question,
-    acceptedAnswer: { "@type": "Answer", text: faq.answer },
-  })),
-};
 export default function RootLayout({
   children,
 }: {
@@ -70,7 +61,6 @@ export default function RootLayout({
             __html: JSON.stringify([
               organizationSchema,
               websiteSchema,
-              faqSchema,
             ]),
           }}
         />

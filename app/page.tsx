@@ -20,6 +20,7 @@ export default function Home() {
     "A clear guide to massage pressure, style and choosing what feels right.",
     "What to expect and what to share before your first spa appointment.",
   ];
+  const journalImages = [spaPhotos[7], spaPhotos[2], spaPhotos[4]];
   return (
     <>
       <section className="hero home-hero spa-home-hero">
@@ -85,7 +86,7 @@ export default function Home() {
 
       <section className="section spa-journal-section"><div className="wrap">
         <div className="section-head"><div><div className="eyebrow">THE SOMA HOUSE JOURNAL</div><h2>Gentle notes for everyday wellbeing.</h2><p className="muted">Ideas for slowing down, choosing a treatment and arriving with ease.</p></div><Link href="/blog.html" className="arrow">ALL JOURNAL NOTES ↗</Link></div>
-        <div className="cards">{blogposts.map((post,index)=><Link className="tile spa-journal-card" href={`/blog/${post.slug}.html`} key={post.slug}><div className="spa-journal-art" aria-hidden="true"><span>0{index+1}</span><i>✳</i></div><div className="eyebrow">A NOTE ON WELLBEING</div><h2>{post.title}</h2><p className="muted">{journalDescriptions[index]}</p><span className="arrow">READ THE NOTE →</span></Link>)}</div>
+        <div className="cards">{blogposts.map((post,index)=><Link className="tile spa-journal-card" href={`/blog/${post.slug}.html`} key={post.slug}><div className="spa-journal-art" aria-hidden="true"><Image src={journalImages[index].src} alt="" fill sizes="(max-width: 520px) 90vw, (max-width: 980px) 45vw, 30vw"/><span>0{index+1}</span><i>✳</i></div><div className="eyebrow">A NOTE ON WELLBEING</div><h2>{post.title}</h2><p className="muted">{journalDescriptions[index]}</p><span className="arrow">READ THE NOTE →</span></Link>)}</div>
       </div></section>
 
       <SiteLocations />
