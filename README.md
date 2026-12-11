@@ -1,4 +1,4 @@
-# CamSession
+# Soma HOUSE
 
 CamSession is a Next.js live creator room site. It includes creator and room discovery, live status, browser camera and microphone publishing, viewer playback, and in-room text chat. Live video is transported through LiveKit Cloud. Creator profile records and image assets are currently bundled sample content in `lib/data.ts` and `public/`.
 
@@ -7,7 +7,7 @@ CamSession is a Next.js live creator room site. It includes creator and room dis
 - Node.js 20.9 or newer 
 - npm
 - A LiveKit Cloud project for live video, audio, room status, and chat
-
+ 
 ## Run locally
 
 ```bash
